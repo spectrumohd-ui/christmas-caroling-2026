@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>Christmas Caroling Songbook</title>
+<style>
+:root {color-scheme:dark;--lyric-size:26px;--blue:#a3d1ff;--bg:#101318;--white:#fff;--line:#424955;--nav:70px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;color:var(--white);background:var(--bg);font-family:Arial,Helvetica,sans-serif}
+main{max-width:750px;margin:auto;padding:20px clamp(16px,5vw,30px) 70px}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px max(8px,env(safe-area-inset-left));background:#202630;border-bottom:1px solid #465160}
+button,.toolbar a{color:#fff;background:#343e4c;border:1px solid #606f82;border-radius:8px;padding:11px 12px;min-height:46px;font:700 16px Arial,Helvetica,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+button:hover,.toolbar a:hover{background:#445268}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.heading{text-align:center;padding:24px 0 18px}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.12;margin:0 0 12px;font-weight:800;letter-spacing:-.015em}
+.heading p{font-size:18px;margin:0;color:#d0d7e2}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.jump a{flex:1;min-width:140px;background:#26313e;border:1px solid #536477;border-radius:10px;display:block;padding:16px 12px;text-decoration:none;text-align:center;font-size:17px;font-weight:700;color:white}
+.index h2{font-size:22px;color:var(--blue);margin:28px 0 8px}
+.index ol{padding-left:32px;margin:0}
+.index li{padding:12px 0;border-bottom:1px solid #353d48;font-size:19px}
+.index a{color:white;text-decoration:none;display:block}
+.index a:hover{text-decoration:underline}
+.section-title{border-top:2px solid var(--blue);margin:56px 0 0;padding:26px 0 8px;text-align:center;font-size:clamp(25px,6vw,35px);line-height:1.15}
+.section-title span{display:block;color:var(--blue);font-size:16px;margin-bottom:8px;letter-spacing:1px}
+.song{margin:0;padding:38px 0 52px;border-bottom:2px solid var(--line);scroll-margin-top:8px}
+.number{font-weight:bold;color:var(--blue);font-size:18px;margin:0 0 18px}
+.hall .number{color:white}
+.song h2{font-size:calc(var(--lyric-size)*1.24);line-height:1.13;margin:0 0 22px;overflow-wrap:anywhere;letter-spacing:-.018em}
+.lyrics{font-size:var(--lyric-size);font-weight:500;line-height:1.48;white-space:pre-wrap;overflow-wrap:break-word}
+.scripture{margin:0 0 30px;color:var(--blue);padding-left:13px;border-left:3px solid var(--blue)}
+.scripture h3{font-size:calc(var(--lyric-size)*.96);font-style:normal;line-height:1.25;margin:0 0 12px}
+.reading{font-size:calc(var(--lyric-size)*.92);line-height:1.48;font-style:italic;white-space:pre-wrap;overflow-wrap:break-word}
+.closing{padding:44px 0 30px}
+.closing h2{font-size:calc(var(--lyric-size)*1.13);line-height:1.15;color:var(--blue);margin:0 0 30px}
+.closing .merry{font-size:calc(var(--lyric-size)*1.25);font-weight:800;text-align:center;margin:44px 0 0}
+.back{display:block;color:var(--blue);font-size:18px;text-align:center;margin:20px 0}
+@media(max-width:390px){button,.toolbar a{font-size:14px;padding:10px 9px}.toolbar{gap:4px}main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toolbar,.jump,.index,.back{display:none}.song{break-inside:avoid}.song,.scripture,.lyrics{color:#000!important}body{background:#fff;color:#000}.section-title,.closing h2{color:#000}}
+</style>
+</head>
+<body>
+<div class="toolbar" role="navigation" aria-label="Reading controls">
+<button type="button" id="smaller" aria-label="Decrease text size">A−</button>
+<button type="button" id="larger" aria-label="Increase text size">A+</button>
+<a href="#index">Index</a>
+<button type="button" id="prev" aria-label="Previous song">↑ Prev</button>
+<button type="button" id="next" aria-label="Next song">Next ↓</button>
+</div>
+<main id="top">
+<header class="heading">
+<h1>Christmas Caroling</h1>
+<p>Songbook &amp; Scripture Readings (KJV)</p>
+</header>
+<nav class="jump" aria-label="Program sections">
+<a href="#hallway">Hallway caroling</a><a href="#christmas-story">Christmas story</a>
+</nav>
+<nav class="index" id="index" aria-label="Song index">
+<h2>Section 1 — Hallway caroling</h2>
+<ol><li><a href="#h1">Jingle Bells</a></li><li><a href="#h2">Deck the Halls</a></li><li><a href="#h3">Rudolph the Red-Nosed Reindeer</a></li><li><a href="#h4">We Wish You a Merry Christmas</a></li></ol>
+<h2>Section 2 — The Christmas story</h2>
+<ol><li><a href="#s1">O Come, All Ye Faithful</a></li><li><a href="#s2">Hark! The Herald Angels Sing</a></li><li><a href="#s3">Angels We Have Heard on High</a></li><li><a href="#s4">The First Noel</a></li><li><a href="#s5">O Little Town of Bethlehem</a></li><li><a href="#s6">Away in a Manger</a></li><li><a href="#s7">Silent Night</a></li><li><a href="#s8">Joy to the World</a></li><li><a href="#s9">We Wish You a Merry Christmas</a></li></ol>
+<p><a href="#blessing">Closing Scriptures &amp; blessing</a></p>
+</nav>
+<h2 class="section-title" id="hallway"><span>SECTION 1</span>HALLWAY CAROLING</h2>
+<article class="song hall" id="h1" aria-labelledby="title-h1">
+<p class="number">1 / 4</p>
+
+<h2 id="title-h1">JINGLE BELLS</h2>
+<div class="lyrics">Dashing through the snow
+In a one-horse open sleigh,
+O'er the fields we go,
+Laughing all the way.
+
+Bells on bobtails ring,
+Making spirits bright,
+What fun it is to ride and sing
+A sleighing song tonight!
+
+Jingle bells, jingle bells,
+Jingle all the way!
+Oh, what fun it is to ride
+In a one-horse open sleigh!
+
+Jingle bells, jingle bells,
+Jingle all the way!
+Oh, what fun it is to ride
+In a one-horse open sleigh!</div>
+</article>
+<article class="song hall" id="h2" aria-labelledby="title-h2">
+<p class="number">2 / 4</p>
+
+<h2 id="title-h2">DECK THE HALLS</h2>
+<div class="lyrics">Deck the halls with boughs of holly,
+Fa la la la la, la la la la.
+'Tis the season to be jolly,
+Fa la la la la, la la la la.
+
+Don we now our gay apparel,
+Fa la la, la la la, la la la.
+Troll the ancient Yuletide carol,
+Fa la la la la, la la la la.
+
+See the blazing Yule before us,
+Fa la la la la, la la la la.
+Strike the harp and join the chorus,
+Fa la la la la, la la la la.
+
+Follow me in merry measure,
+Fa la la, la la la, la la la.
+While I tell of Yuletide treasure,
+Fa la la la la, la la la la.</div>
+</article>
+<article class="song hall" id="h3" aria-labelledby="title-h3">
+<p class="number">3 / 4</p>
+
+<h2 id="title-h3">RUDOLPH THE RED-NOSED REINDEER</h2>
+<div class="lyrics">[PASTE RUDOLPH LYRICS HERE]</div>
+</article>
+<article class="song hall" id="h4" aria-labelledby="title-h4">
+<p class="number">4 / 4</p>
+
+<h2 id="title-h4">WE WISH YOU A MERRY CHRISTMAS</h2>
+<div class="lyrics">We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+And a Happy New Year!
+
+Good tidings we bring
+To you and your kin,
+Good tidings for Christmas
+And a Happy New Year!
+
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+And a Happy New Year!</div>
+</article>
+<h2 class="section-title" id="christmas-story"><span>SECTION 2</span>THE CHRISTMAS STORY</h2>
+<article class="song main-song" id="s1" aria-labelledby="title-s1">
+<p class="number">1 / 9</p>
+<div class="scripture"><h3>Isaiah 9:6</h3><div class="reading">For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.</div></div>
+<h2 id="title-s1">O COME, ALL YE FAITHFUL</h2>
+<div class="lyrics">O come, all ye faithful,
+Joyful and triumphant,
+O come ye, O come ye to Bethlehem.
+Come and behold Him,
+Born the King of angels!
+
+O come, let us adore Him,
+O come, let us adore Him,
+O come, let us adore Him,
+Christ the Lord!
+
+O come, let us adore Him,
+O come, let us adore Him,
+O come, let us adore Him,
+Christ the Lord!</div>
+</article>
+<article class="song main-song" id="s2" aria-labelledby="title-s2">
+<p class="number">2 / 9</p>
+<div class="scripture"><h3>Luke 2:9–11</h3><div class="reading">And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.
+
+And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.
+
+For unto you is born this day in the city of David a Saviour, which is Christ the Lord.</div></div>
+<h2 id="title-s2">HARK! THE HERALD ANGELS SING</h2>
+<div class="lyrics">Hark! the herald angels sing,
+Glory to the newborn King!
+Peace on earth and mercy mild,
+God and sinners reconciled!
+
+Joyful, all ye nations, rise,
+Join the triumph of the skies;
+With th' angelic host proclaim,
+Christ is born in Bethlehem!
+
+Hark! the herald angels sing,
+Glory to the newborn King!
+
+Hark! the herald angels sing,
+Glory to the newborn King!</div>
+</article>
+<article class="song main-song" id="s3" aria-labelledby="title-s3">
+<p class="number">3 / 9</p>
+<div class="scripture"><h3>Luke 2:13–14</h3><div class="reading">And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,
+
+Glory to God in the highest, and on earth peace, good will toward men.</div></div>
+<h2 id="title-s3">ANGELS WE HAVE HEARD ON HIGH</h2>
+<div class="lyrics">Angels we have heard on high,
+Sweetly singing o'er the plains,
+And the mountains in reply,
+Echoing their joyous strains.
+
+Gloria, in excelsis Deo!
+Gloria, in excelsis Deo!</div>
+</article>
+<article class="song main-song" id="s4" aria-labelledby="title-s4">
+<p class="number">4 / 9</p>
+<div class="scripture"><h3>Luke 2:15–16</h3><div class="reading">And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.
+
+And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.</div></div>
+<h2 id="title-s4">THE FIRST NOEL</h2>
+<div class="lyrics">The first Noel the angel did say
+Was to certain poor shepherds
+In fields as they lay;
+In fields where they lay
+Keeping their sheep,
+On a cold winter's night
+That was so deep.
+
+Noel, Noel, Noel, Noel,
+Born is the King of Israel!</div>
+</article>
+<article class="song main-song" id="s5" aria-labelledby="title-s5">
+<p class="number">5 / 9</p>
+<div class="scripture"><h3>Micah 5:2</h3><div class="reading">But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.</div></div>
+<h2 id="title-s5">O LITTLE TOWN OF BETHLEHEM</h2>
+<div class="lyrics">O little town of Bethlehem,
+How still we see thee lie!
+Above thy deep and dreamless sleep
+The silent stars go by.
+
+Yet in thy dark streets shineth
+The everlasting Light;
+The hopes and fears of all the years
+Are met in thee tonight.</div>
+</article>
+<article class="song main-song" id="s6" aria-labelledby="title-s6">
+<p class="number">6 / 9</p>
+<div class="scripture"><h3>Luke 2:6–7</h3><div class="reading">And so it was, that, while they were there, the days were accomplished that she should be delivered.
+
+And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.</div></div>
+<h2 id="title-s6">AWAY IN A MANGER</h2>
+<div class="lyrics">Away in a manger,
+No crib for a bed,
+The little Lord Jesus
+Laid down His sweet head.
+
+The stars in the sky
+Looked down where He lay,
+The little Lord Jesus,
+Asleep on the hay.</div>
+</article>
+<article class="song main-song" id="s7" aria-labelledby="title-s7">
+<p class="number">7 / 9</p>
+<div class="scripture"><h3>John 1:14</h3><div class="reading">And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.</div></div>
+<h2 id="title-s7">SILENT NIGHT</h2>
+<div class="lyrics">Silent night, holy night!
+All is calm, all is bright
+Round yon virgin mother and child.
+Holy infant so tender and mild,
+Sleep in heavenly peace,
+Sleep in heavenly peace.
+
+Silent night, holy night!
+Shepherds quake at the sight.
+Glories stream from heaven afar,
+Heavenly hosts sing Alleluia!
+Christ the Savior is born,
+Christ the Savior is born!</div>
+</article>
+<article class="song main-song" id="s8" aria-labelledby="title-s8">
+<p class="number">8 / 9</p>
+<div class="scripture"><h3>Psalm 98:3–4</h3><div class="reading">He hath remembered his mercy and his truth toward the house of Israel: all the ends of the earth have seen the salvation of our God.
+
+Make a joyful noise unto the LORD, all the earth: make a loud noise, and rejoice, and sing praise.</div></div>
+<h2 id="title-s8">JOY TO THE WORLD</h2>
+<div class="lyrics">Joy to the world! The Lord is come;
+Let earth receive her King;
+Let every heart prepare Him room,
+And heaven and nature sing,
+And heaven and nature sing,
+And heaven, and heaven,
+And nature sing.
+
+Joy to the world! The Savior reigns;
+Let men their songs employ;
+While fields and floods,
+Rocks, hills and plains
+Repeat the sounding joy,
+Repeat the sounding joy,
+Repeat, repeat the sounding joy.
+
+He rules the world with truth and grace,
+And makes the nations prove
+The glories of His righteousness,
+And wonders of His love,
+And wonders of His love,
+And wonders, wonders of His love,
+And wonders, wonders of His love!</div>
+</article>
+<article class="song main-song" id="s9" aria-labelledby="title-s9">
+<p class="number">9 / 9</p>
+<div class="scripture"><h3>Romans 15:13</h3><div class="reading">Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.</div></div>
+<h2 id="title-s9">WE WISH YOU A MERRY CHRISTMAS</h2>
+<div class="lyrics">We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+And a Happy New Year!
+
+Good tidings we bring
+To you and your kin,
+Good tidings for Christmas
+And a Happy New Year!
+
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+And a Happy New Year!</div>
+</article>
+<section class="closing" id="blessing" aria-labelledby="closing-title">
+<h2 id="closing-title">CLOSING SCRIPTURES &amp; BLESSING</h2>
+<div class="scripture"><h3>Luke 2:14</h3><div class="reading">Glory to God in the highest, and on earth peace, good will toward men.</div></div>
+<div class="scripture"><h3>Numbers 6:24–26</h3><div class="reading">The LORD bless thee, and keep thee:
+
+The LORD make his face shine upon thee, and be gracious unto thee:
+
+The LORD lift up his countenance upon thee, and give thee peace.</div></div>
+<p class="merry">MERRY CHRISTMAS!</p>
+</section>
+<a class="back" href="#top">Back to top ↑</a>
+</main>
+<script>
+(function(){
+ const root=document.documentElement,bar=document.querySelector('.toolbar');
+ const stops=Array.from(document.querySelectorAll('.song,.closing'));
+ const smaller=document.getElementById('smaller'),larger=document.getElementById('larger'),prev=document.getElementById('prev'),next=document.getElementById('next');
+ let size=26;
+ try {const saved=Number(localStorage.getItem('caroling-text-size'));if(saved>=20&&saved<=48)size=saved;}catch(e){}
+ function updateSize(delta){
+  size=Math.min(48,Math.max(20,size+delta));
+  root.style.setProperty('--lyric-size',size+'px');
+  smaller.disabled=size<=20;larger.disabled=size>=48;
+  try{localStorage.setItem('caroling-text-size',String(size))}catch(e){}
+ }
+ updateSize(0);
+ function updateBar(){root.style.setProperty('--nav',(bar.offsetHeight+8)+'px')}
+ updateBar();window.addEventListener('resize',updateBar);
+ if('ResizeObserver' in window)new ResizeObserver(updateBar).observe(bar);
+ function go(direction){
+  const cutoff=bar.getBoundingClientRect().bottom+28;
+  let current=-1;
+  stops.forEach((s,i)=>{if(s.getBoundingClientRect().top<=cutoff)current=i});
+  const destination=direction>0?Math.min(stops.length-1,current+1):current>0?current-1:0;
+  if(direction<0&&current<0){document.getElementById('index').scrollIntoView();return}
+  stops[destination].scrollIntoView({block:'start'});
+ }
+ smaller.addEventListener('click',()=>updateSize(-2));larger.addEventListener('click',()=>updateSize(2));
+ prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+})();
+</script>
+</body>
+</html>
